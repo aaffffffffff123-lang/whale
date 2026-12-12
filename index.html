@@ -70,22 +70,26 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
 @media(max-height:550px){#logo{top:8%}.kicker{display:none}h1 span{font-size:43px;-webkit-text-stroke-width:5px}h1 strong{font-size:34px;-webkit-text-stroke-width:4px}.logo-star{display:none}#startArea{bottom:6%}.bigbtn{min-height:46px;font-size:18px;padding:8px 37px;border-radius:16px}#startArea p{font-size:12px;margin-bottom:9px}#introHint{display:none}}
 @media(prefers-reduced-motion:reduce){.cloud,h1,#energyFill:after{animation:none}*{scroll-behavior:auto!important}}
 #endActions:not(.show){transition:none}#killMarks .mark{background:none;box-shadow:none;width:36px;height:19px;transform:none}#killMarks .mark:before,#killMarks .mark:after{display:none}#killMarks .mark svg{display:block;width:100%;height:100%}.mixTitle{font-size:12px;font-weight:900;padding:8px 10px}.mixRow{display:flex;align-items:center;gap:12px;padding:7px 10px;font-size:12px;font-weight:700}.mixRow input{width:118px;accent-color:#3f8896}#settings{max-height:calc(var(--vh) - 76px);overflow:auto}#app.showtime #sky{opacity:.26}#app.showtime{background:linear-gradient(#395b7e,#8cbdcb 52%,#9bdcdf)}#endActions #recordClose{display:none}#endActions.inspect #again{display:none}#endActions.inspect #recordClose{display:inline-block}#endActions.inspect{z-index:41}#app.compact #resultCard{padding:10px 12px}#app.compact #resultCard h2{font-size:25px}#app.compact #resultSub{margin-bottom:5px}#app.compact #killMarks{max-height:44px;overflow:hidden}#resultCard h2{overflow-wrap:anywhere}#endActions button{padding:11px 14px}
+#settings{max-width:calc(100% - 28px);max-height:calc(100% - var(--safeT) - var(--safeB) - 64px);overflow-y:auto;overscroll-behavior:contain}
+.language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 8px 8px;border-bottom:1px solid #28536820;color:var(--ink);font-size:13px;font-weight:750}
+.language-row select{max-width:58vw;min-height:36px;padding:3px;border:1px solid #b5d6d7;border-radius:8px;background:#f2f9f7;color:var(--ink);font:inherit}
+#endActions.show{max-height:calc(100% - var(--safeT) - var(--safeB) - 78px);overflow-y:auto}
 </style>
 </head>
 <body>
-<main id="app" aria-label="고래 칭찬하기">
+<main id="app" aria-label="고래 칭찬하기" data-label="title">
 <div id="sky" aria-hidden="true"><div class="sun"></div><div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div></div>
-<canvas id="scene" aria-label="바다 위의 고래"></canvas><div id="vignette"></div>
-<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실">
+<canvas id="scene" aria-label="바다 위의 고래" data-label="sea"></canvas><div id="vignette"></div>
+<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" data-label="otherGames" title="혐규오락실" data-tip="arcade">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a>
-<div id="tools"><button class="iconbtn" id="sound" aria-label="소리 끄기" title="소리"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="soundWaves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button class="iconbtn" id="gear" aria-label="설정" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.2-2 .9-2-.7L3 9l1.6 1.5v3L3 15l2.4 3.6 2-.7 2 .9L10 21h4l.6-2.2 2-.9 2 .7L21 15l-1.6-1.5v-3L21 9l-2.4-3.6-2 .7-2-.9L14 3Z"/></svg></button></div>
-<div id="settings" hidden><div class="mixTitle">소리 조절</div><label class="mixRow">음악<input id="mixMusic" type="range" min="0" max="100" aria-label="음악 음량"></label><label class="mixRow">물소리<input id="mixWater" type="range" min="0" max="100" aria-label="물소리 음량"></label><label class="mixRow">효과음<input id="mixEffects" type="range" min="0" max="100" aria-label="효과음 음량"></label><button id="motion">화면 효과 줄이기</button><button id="recordOpen">칭찬 기록 보기</button><button id="restart">처음 화면으로</button><button id="clearRecord">누적 기록 초기화</button></div>
-<section id="intro"><div id="logo"><div class="kicker">좋은 말은 언제나 힘이 돼요</div><h1><span>고래</span><strong>칭찬하기</strong></h1><span class="logo-star">✦</span></div><div id="startArea"><p>좋은 말 한마디를 들려 주세요.</p><button class="bigbtn" id="start"><span class="star">✦</span>칭찬하기</button><span id="introHint">칭찬은 고래도 춤추게 해요.</span></div></section>
-<div id="hud"><span class="heart">♥</span><span>칭찬</span><b id="score">0</b></div>
+<div id="tools"><button class="iconbtn" id="sound" aria-label="소리 끄기" data-label="mute" title="소리" data-tip="sound"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="soundWaves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button class="iconbtn" id="gear" aria-label="설정" data-label="gear" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.2-2 .9-2-.7L3 9l1.6 1.5v3L3 15l2.4 3.6 2-.7 2 .9L10 21h4l.6-2.2 2-.9 2 .7L21 15l-1.6-1.5v-3L21 9l-2.4-3.6-2 .7-2-.9L14 3Z"/></svg></button></div>
+<div id="settings" hidden><label class="language-row"><span data-msg="language">언어</span><select id="language"><option value="auto" data-msg="auto">자동</option></select></label><div class="mixTitle" data-msg="mix">소리 조절</div><label class="mixRow"><span data-msg="music">음악</span><input id="mixMusic" type="range" min="0" max="100" aria-label="음악 음량" data-label="musicVol"></label><label class="mixRow"><span data-msg="water">물소리</span><input id="mixWater" type="range" min="0" max="100" aria-label="물소리 음량" data-label="waterVol"></label><label class="mixRow"><span data-msg="fx">효과음</span><input id="mixEffects" type="range" min="0" max="100" aria-label="효과음 음량" data-label="fxVol"></label><button id="motion" data-msg="reduce">화면 효과 줄이기</button><button id="recordOpen" data-msg="records">칭찬 기록 보기</button><button id="restart" data-msg="restart">처음 화면으로</button><button id="clearRecord" data-msg="reset">누적 기록 초기화</button></div>
+<section id="intro"><div id="logo"><div class="kicker" data-msg="kicker">좋은 말은 언제나 힘이 돼요</div><h1><span data-msg="logoA">고래</span><strong data-msg="logoB">칭찬하기</strong></h1><span class="logo-star">✦</span></div><div id="startArea"><p data-msg="offer">좋은 말 한마디를 들려 주세요.</p><button class="bigbtn" id="start"><span class="star">✦</span><span data-msg="start">칭찬하기</span></button><span id="introHint" data-msg="hint">칭찬은 고래도 춤추게 해요.</span></div></section>
+<div id="hud"><span class="heart">♥</span><span data-msg="praise">칭찬</span><b id="score">0</b></div>
 <div id="words"></div><div id="cheer" aria-hidden="true"></div><div id="flash"></div><div id="lens"></div>
-<section id="dock"><p id="lesson">위의 칭찬 문장을 천천히 적어 주세요.</p><div id="entry"><input id="input" aria-label="칭찬 입력" placeholder="따뜻한 말을 적어 주세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button id="clear" aria-label="입력 지우기" title="지우기">×</button></div><div id="energy" role="progressbar" aria-label="고래의 남은 체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="energyFill"></div></div></section>
-<div id="endActions"><div id="resultCard"><div class="result-kicker">고래 칭찬하기</div><h2 id="resultCount">칭찬한 고래 0마리</h2><div id="resultSub">칭찬을 칭찬해</div><div id="killMarks"></div><div class="resultButtons"><button id="again">칭찬 또 하기</button><button id="recordClose" class="ghost">돌아가기</button><button id="saveCard" class="ghost">이미지 저장</button><button id="shareCard" class="ghost">공유</button></div></div></div>
-<button id="resume">이어서 칭찬하기</button><div id="status" role="alert"></div>
+<section id="dock"><p id="lesson" data-msg="lesson">위의 칭찬 문장을 천천히 적어 주세요.</p><div id="entry"><input id="input" aria-label="칭찬 입력" data-label="input" placeholder="따뜻한 말을 적어 주세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button id="clear" aria-label="입력 지우기" data-label="clear" title="지우기" data-tip="erase">×</button></div><div id="energy" role="progressbar" aria-label="고래의 남은 체력" data-label="energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="energyFill"></div></div></section>
+<div id="endActions"><div id="resultCard"><div class="result-kicker" data-msg="title">고래 칭찬하기</div><h2 id="resultCount">칭찬한 고래 0마리</h2><div id="resultSub" data-msg="motto">칭찬을 칭찬해</div><div id="killMarks"></div><div class="resultButtons"><button id="again" data-msg="again">칭찬 또 하기</button><button id="recordClose" class="ghost" data-msg="back">돌아가기</button><button id="saveCard" class="ghost" data-msg="save">이미지 저장</button><button id="shareCard" class="ghost" data-msg="share">공유</button></div></div></div>
+<button id="resume" data-msg="resume">이어서 칭찬하기</button><div id="status" role="alert"></div>
 <noscript>이 게임을 실행하려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
 </main>
 <script>
@@ -100,6 +104,199 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
     const $ = id => document.getElementById(id), PI = Math.PI, TAU = PI * 2;
     const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, easeOut = x => 1 - Math.pow(1 - clamp(x), 3), rnd = (a = 0, b = 1) => mix(a, b, Math.random());
     const el = { app: $('app'), canvas: $('scene'), input: $('input'), words: $('words'), intro: $('intro'), cheer: $('cheer'), flash: $('flash'), energy: $('energyFill'), score: $('score'), lens: $('lens'), end: $('endActions') };
+    const languages = ['ko','en','ja','zh-Hans','zh-Hant'];
+    const languageNames = ['한국어','English','日本語','简体中文','繁體中文'];
+    const languageKey = 'whale.language';
+    const messages = {
+        title: ["고래 칭찬하기", "Praise the Whale", "クジラをほめよう", "夸夸鲸鱼", "誇誇鯨魚"],
+        logoA: ["고래", "Praise", "クジラを", "夸夸", "誇誇"],
+        logoB: ["칭찬하기", "the Whale", "ほめよう", "鲸鱼", "鯨魚"],
+        description: ["따뜻한 말 한마디를 선물해 주세요. 고래 칭찬하기.", "Give a whale a few kind words and watch it dance.", "やさしい言葉を届けると、クジラが踊り出します。", "送上一句暖心的话，看看鲸鱼会怎么跳舞。", "送上一句暖心的話，看看鯨魚會怎麼跳舞。"],
+        sea: ["바다 위의 고래", "A whale at sea", "海に浮かぶクジラ", "海上的鲸鱼", "海上的鯨魚"],
+        arcade: ["혐규오락실", "Hyeomgyu Arcade", "ヒョムギュのゲーセン", "Hyeomgyu 游戏厅", "Hyeomgyu 電玩遊樂場"],
+        otherGames: ["혐규오락실 — 다른 게임 하러 가기", "Visit Hyeomgyu Arcade to play another game", "ヒョムギュのゲーセンで別のゲームを遊ぶ", "去 Hyeomgyu 游戏厅玩其他游戏", "前往 Hyeomgyu 電玩遊樂場玩其他遊戲"],
+        sound: ["소리", "Sound", "サウンド", "声音", "聲音"],
+        mute: ["소리 끄기", "Mute sound", "音を消す", "静音", "靜音"],
+        unmute: ["소리 켜기", "Unmute sound", "音を出す", "开启声音", "開啟聲音"],
+        gear: ["설정", "Settings", "設定", "设置", "設定"],
+        language: ["언어", "Language", "言語", "语言", "語言"],
+        auto: ["자동", "Auto", "自動", "自动", "自動"],
+        mix: ["소리 조절", "Sound levels", "音量調節", "音量调节", "音量調整"],
+        music: ["음악", "Music", "音楽", "音乐", "音樂"],
+        water: ["물소리", "Water", "水音", "水声", "水聲"],
+        fx: ["효과음", "Effects", "効果音", "音效", "音效"],
+        musicVol: ["음악 음량", "Music volume", "音楽の音量", "音乐音量", "音樂音量"],
+        waterVol: ["물소리 음량", "Water volume", "水音の音量", "水声音量", "水聲音量"],
+        fxVol: ["효과음 음량", "Effects volume", "効果音の音量", "音效音量", "音效音量"],
+        reduce: ["화면 효과 줄이기", "Reduce visual effects", "画面効果を減らす", "减少画面特效", "減少畫面特效"],
+        restore: ["화면 효과 되돌리기", "Restore visual effects", "画面効果を元に戻す", "恢复画面特效", "恢復畫面特效"],
+        records: ["칭찬 기록 보기", "View praise record", "ほめた記録を見る", "查看夸奖记录", "查看稱讚紀錄"],
+        restart: ["처음 화면으로", "Back to title", "タイトルに戻る", "返回标题画面", "回到標題畫面"],
+        reset: ["누적 기록 초기화", "Reset lifetime record", "これまでの記録を消去", "清除累计记录", "清除累積紀錄"],
+        kicker: ["좋은 말은 언제나 힘이 돼요", "Kind words give us strength", "やさしい言葉はいつだって力になる", "好话总能给人力量", "好話總能給人力量"],
+        offer: ["좋은 말 한마디를 들려 주세요.", "Say something kind.", "やさしい言葉をかけてください。", "说句暖心的话吧。", "說句暖心的話吧。"],
+        start: ["칭찬하기", "Give praise", "ほめる", "夸一夸", "誇一誇"],
+        hint: ["칭찬은 고래도 춤추게 해요.", "Even a whale will dance for a kind word.", "ほめられるとクジラだって踊り出す。", "听到夸奖，连鲸鱼都会跳舞。", "聽到稱讚，連鯨魚都會跳舞。"],
+        praise: ["칭찬", "Praise", "ほめ言葉", "夸奖", "稱讚"],
+        lesson: ["위의 칭찬 문장을 천천히 적어 주세요.", "Take your time typing the phrase above.", "上の言葉をゆっくり入力してください。", "慢慢输入上面的句子。", "慢慢輸入上面的句子。"],
+        confirmInput: ["다 적었어요! 완료(↵)를 눌러 주세요.", "All typed! Press Done (↵) to send.", "入力できました！ 確定（↵）を押してください。", "输好啦！按完成（↵）发送。", "輸好囉！按完成（↵）送出。"],
+        input: ["칭찬 입력", "Type your praise", "ほめ言葉を入力", "输入夸奖的话", "輸入稱讚的話"],
+        placeholder: ["따뜻한 말을 적어 주세요", "Type a few kind words", "やさしい言葉を入力", "写句暖心的话", "寫句暖心的話"],
+        clear: ["입력 지우기", "Clear input", "入力を消す", "清空输入", "清除輸入"],
+        erase: ["지우기", "Clear", "消去", "清空", "清除"],
+        send: ["칭찬 보내기", "Send praise", "ほめ言葉を送る", "送出夸奖", "送出稱讚"],
+        energy: ["고래의 남은 체력", "Whale's remaining energy", "クジラの残り体力", "鲸鱼的剩余体力", "鯨魚的剩餘體力"],
+        result: ["칭찬한 고래 {n}마리", "Whales praised: {n}", "ほめたクジラ：{n}頭", "夸过的鲸鱼：{n}头", "誇過的鯨魚：{n}頭"],
+        motto: ["칭찬을 칭찬해", "Praise for your praise", "ほめた君をほめたい", "夸夸你的夸奖", "誇誇你的稱讚"],
+        again: ["칭찬 또 하기", "Praise again", "もう一度ほめる", "再夸一次", "再誇一次"],
+        back: ["돌아가기", "Go back", "戻る", "返回", "返回"],
+        save: ["이미지 저장", "Save image", "画像を保存", "保存图片", "儲存圖片"],
+        share: ["공유", "Share", "共有", "分享", "分享"],
+        resume: ["이어서 칭찬하기", "Resume praising", "ほめるのを再開", "继续夸奖", "繼續稱讚"],
+        tag: ["칭찬 고래", "Praise whale", "ほめクジラ", "夸夸鲸", "誇誇鯨"],
+        r1: ["참 잘했어요!", "Nice work!", "よくできました！", "真棒！", "真棒！"],
+        r2: ["멋져요!", "Fantastic!", "すてき！", "真精彩！", "真精彩！"],
+        r3: ["정말 최고예요!", "You're the best!", "最高です！", "你最棒了！", "你最棒了！"],
+        r4: ["반짝반짝!", "You shine!", "キラキラ！", "闪闪发光！", "閃閃發光！"],
+        r5: ["아주 잘했어요!", "Brilliant work!", "とても上手！", "做得太好了！", "做得太好了！"],
+        stampA: ["칭찬을", "Praise for", "ほめた君を", "夸夸", "誇誇"],
+        stampB: ["칭찬해", "your praise", "ほめたい", "你的夸奖", "你的稱讚"],
+        cardCount: ["칭찬한 고래", "Whales praised", "ほめたクジラ", "夸过的鲸鱼", "誇過的鯨魚"],
+        unit: ["마리", "", "頭", "头", "頭"],
+        filename: ["고래칭찬-{n}마리.png", "whales-praised-{n}.png", "ほめたクジラ-{n}頭.png", "夸过的鲸鱼-{n}头.png", "誇過的鯨魚-{n}頭.png"],
+        shareText: ["고래 {n}마리를 칭찬했어요.", "Whales I've praised: {n}.", "クジラを{n}頭ほめました。", "我夸了{n}头鲸鱼。", "我誇了{n}頭鯨魚。"],
+        imageError: ["이미지를 만들지 못했어요.", "Couldn't create the image.", "画像を作成できませんでした。", "无法生成图片。", "無法產生圖片。"],
+        saveError: ["이미지 저장에 실패했어요.", "Couldn't save the image.", "画像を保存できませんでした。", "图片保存失败。", "無法儲存圖片。"],
+        confirmReset: ["누적된 칭찬 기록과 멀리 떠 있는 고래들을 지울까요?", "Clear your praise record and the whales floating in the distance?", "これまでの記録と、遠くに浮かんでいるクジラを消しますか？", "清除累计的夸奖记录和漂在远处的鲸鱼吗？", "要清除累積的稱讚紀錄和漂在遠處的鯨魚嗎？"],
+        no3d: ["3D 화면을 열지 못했어요.\n브라우저의 하드웨어 가속을 켜거나 다른 브라우저에서 열어 주세요.", "The 3D view couldn't start.\nEnable hardware acceleration or try another browser.", "3D画面を開けませんでした。\nブラウザのハードウェアアクセラレーションを有効にするか、別のブラウザで開いてください。", "无法打开3D画面。\n请开启浏览器的硬件加速或使用其他浏览器。", "無法開啟3D畫面。\n請開啟瀏覽器的硬體加速，或使用其他瀏覽器。"],
+        lost3d: ["3D 화면 연결이 잠시 끊겼어요.\n페이지를 새로 열어 주세요.", "The 3D view was interrupted.\nReload the page to continue.", "3D画面が中断されました。\nページを再読み込みしてください。", "3D画面已中断。\n请重新加载页面。", "3D畫面已中斷。\n請重新載入頁面。"]
+    };
+    // Each row is the same playable line across all five languages.
+    const phrases = [
+        ["잘했어", "Well done", "よくできたね", "做得好", "做得好"],
+        ["참 잘했어", "Nice work", "よくやったね", "干得漂亮", "做得漂亮"],
+        ["아주 잘했어", "You did so well", "とても上手だったよ", "你做得真棒", "你做得真棒"],
+        ["정말 잘했어", "You really nailed it", "本当によくやったね", "你完成得太出色了", "你完成得太出色了"],
+        ["계속 잘하고 있어", "Keep up the good work", "ずっとよく頑張ってるね", "你一直做得很好", "你一直做得很好"],
+        ["역시 잘하네", "I knew you could do it", "やっぱり上手だね", "就知道你行", "就知道你行"],
+        ["역시 너야", "That's just like you", "さすがだね", "不愧是你", "不愧是你"],
+        ["역시 다르네", "You've got your own style", "やっぱりひと味違うね", "你果然与众不同", "你果然與眾不同"],
+        ["참 대단해", "That's impressive", "なかなかやるね", "真了不起", "真了不起"],
+        ["정말 대단하다", "You're amazing", "本当にすごいね", "你真厉害", "你真厲害"],
+        ["넌 정말 최고야", "You're the best", "君って本当に最高だね", "你是最棒的", "你是最棒的"],
+        ["참 훌륭해", "Wonderful work", "お見事だね", "做得很出色", "表現得很出色"],
+        ["정말 멋진 사람이야", "You're a wonderful person", "本当にすてきな人だね", "你真是个很棒的人", "你真是個很棒的人"],
+        ["항상 열심히 하네", "You always work so hard", "いつも頑張ってるね", "你总是这么努力", "你總是這麼努力"],
+        ["역시 믿음직해", "I can always count on you", "やっぱり頼りになるね", "你果然很可靠", "你果然很可靠"],
+        ["참 성실하구나", "You're so dedicated", "本当にまじめだね", "你真用心", "你真用心"],
+        ["정말 자랑스럽다", "I'm so proud of you", "本当に誇らしいよ", "我真为你骄傲", "我真為你驕傲"],
+        ["너는 뭘 해도 잘해", "You're good at everything", "何をやっても上手だね", "你做什么都很拿手", "你做什麼都很拿手"],
+        ["앞으로가 기대돼", "I can't wait to see what's next", "これからが楽しみだね", "真期待你接下来的表现", "真期待你接下來的表現"],
+        ["늘 지금처럼만 해", "Keep doing what you're doing", "ずっとその調子でね", "一直保持这样就好", "一直保持這樣就好"],
+        ["아주 훌륭해", "Absolutely brilliant", "とても立派だよ", "实在太优秀了", "實在太優秀了"],
+        ["참 기특하다", "Look at you go", "本当にえらいね", "你真让人欣慰", "你真讓人欣慰"],
+        ["정말 멋져", "That was fantastic", "本当にかっこいいね", "刚才真精彩", "剛才真精彩"],
+        ["언제나 최고야", "You're always a star", "いつだって最高だよ", "你一直都很棒", "你一直都很棒"],
+        ["칭찬해", "You deserve praise", "ほめてあげたいな", "要给你点个赞", "要給你一個讚"],
+        ["대단한 사람이야", "You're remarkable", "君はすごい人だね", "你是个了不起的人", "你是個了不起的人"],
+        ["참 잘하고 있네", "You're doing a great job", "うまくやってるね", "你现在做得可好了", "你現在做得可好了"],
+        ["계속 그렇게만 해", "Keep it up", "そのまま続けてね", "继续加油", "繼續加油"],
+        ["너를 응원해", "I'm cheering you on", "応援してるよ", "我为你加油", "我幫你加油"],
+        ["오늘도 최고야", "You were great today", "今日も最高だね", "今天的你也很棒", "今天的你也很棒"],
+        ["시간이 약이야", "Time heals", "時間が薬だよ", "时间是良药", "時間是良藥"],
+        ["괜찮아 잘 될 거야", "It's going to be okay", "大丈夫、うまくいくよ", "没事的，会好起来的", "沒事的，會好起來的"],
+        ["피할 수 없으면 즐겨", "If you can't avoid it, enjoy it", "避けられないなら楽しもう", "躲不开就好好享受吧", "躲不開就好好享受吧"],
+        ["힘들면 힘내자", "Hang in there when it's hard", "つらいときこそ頑張ろう", "越是难熬越要加油", "越是難熬越要加油"],
+        ["이 또한 다 지나가리라", "This too shall pass", "これもいつか過ぎていくよ", "这一切终将过去", "這一切終將過去"],
+        ["긍정적으로 생각해", "Think positive", "前向きに考えよう", "往积极的一面想", "往正面想想"],
+        ["다 추억이 될 거야", "It'll all be a memory someday", "全部いつか思い出になるよ", "以后都会成为回忆", "以後都會成為回憶"],
+        ["네가 마음먹기에 달렸어", "It depends on your outlook", "君の気持ち次第だよ", "这取决于你的心态", "這取決於你的心態"],
+        ["결국엔 다 잘될 거야", "It'll all work out in the end", "最後はきっとうまくいくよ", "到最后一切都会好的", "到最後一切都會好的"],
+        ["내일은 더 나아질 거야", "Tomorrow will be better", "明日はきっとよくなるよ", "明天会更好", "明天會更好"],
+        ["웃으면 복이 와", "A smile brings good luck", "笑う門には福来たる", "爱笑的人运气好", "愛笑的人運氣好"],
+        ["지나고 보면 별일 아니야", "One day it won't seem so big", "振り返れば大したことないよ", "回头看就不算什么了", "回頭看就不算什麼了"],
+        ["언젠가는 웃으며 이야기할 거야", "Someday we'll laugh about this", "いつか笑って話せるよ", "总有一天会笑着说起这件事", "總有一天會笑著說起這件事"],
+        ["좋은 날이 올 거야", "Better days are coming", "いい日が来るよ", "好日子会来的", "好日子會來的"],
+        ["생각을 바꾸면 달라져", "Try looking at it differently", "見方を変えれば変わるよ", "换个想法就不一样了", "換個想法就不一樣了"],
+        ["행복은 마음먹기 나름이야", "Happiness is a state of mind", "幸せは気の持ちようだよ", "幸福取决于心态", "幸福取決於心態"],
+        ["좋은 쪽으로 생각해", "Look on the bright side", "いいほうに考えよう", "往好处想", "往好處想"],
+        ["걱정한다고 달라지는 건 없어", "Worrying won't change a thing", "心配しても何も変わらないよ", "担心也改变不了什么", "擔心也改變不了什麼"],
+        ["마음을 편하게 가져", "Put your mind at ease", "心を楽にしてね", "放宽心吧", "放寬心吧"],
+        ["감사하는 마음을 가져 봐", "Try to be thankful", "感謝の気持ちを持ってみて", "试着心怀感激吧", "試著心懷感激吧"],
+        ["조금만 더 힘내", "Hang on a little longer", "もう少し頑張って", "再坚持一下", "再堅持一下"],
+        ["넌 할 수 있어", "You can do it", "君ならできるよ", "你一定可以的", "你一定可以的"],
+        ["노력은 배신하지 않아", "Hard work pays off", "努力は裏切らないよ", "努力不会白费", "努力不會白費"],
+        ["포기하지 않으면 돼", "Just don't give up", "諦めなければいいよ", "只要不放弃就好", "只要不放棄就好"],
+        ["버틴 만큼 강해질 거야", "You'll be stronger for this", "耐えた分だけ強くなるよ", "熬过去就会更坚强", "撐過去就會更堅強"],
+        ["지금 이 순간도 성장하는 과정이야", "You're growing even now", "今この瞬間も成長してるよ", "此刻的你也在成长", "此刻的你也在成長"],
+        ["시간이 해결해 줄 거야", "Give it time", "時間が解決してくれるよ", "时间会解决的", "時間會解決的"],
+        ["마음만 먹으면 다 돼", "You can do it if you set your mind to it", "その気になれば何でもできるよ", "只要下定决心就能做到", "只要下定決心就能做到"],
+        ["좋은 생각만 하자", "Let's think happy thoughts", "いいことだけ考えよう", "想些开心的事吧", "想些開心的事吧"],
+        ["그래도 웃자", "Let's smile anyway", "それでも笑おう", "就算这样也笑一笑吧", "就算這樣也笑一笑吧"]
+    ];
+    const picker = $('language');
+    for (const [i, tag] of languages.entries()) {
+        const option = new Option(languageNames[i], tag);
+        option.lang = tag;
+        picker.add(option);
+    }
+    let preference = 'auto', column = -1;
+    try {
+        const saved = localStorage.getItem(languageKey);
+        if (languages.includes(saved)) preference = saved;
+    } catch {}
+    function browserLanguage() {
+        for (const tag of [...(navigator.languages || []), navigator.language || '']) {
+            const [base, ...parts] = tag.toLowerCase().split(/[-_]/);
+            if (base === 'zh') {
+                if (parts.includes('hans')) return 'zh-Hans';
+                return parts.some(p => ['hant','hk','tw','mo'].includes(p)) ? 'zh-Hant' : 'zh-Hans';
+            }
+            if (languages.includes(base)) return base;
+        }
+        return 'ko';
+    }
+    function t(key, count) {
+        const value = messages[key][column];
+        return count == null ? value : value.replace('{n}', count);
+    }
+    function setMessage(node, key) {
+        node.dataset.msg = key;
+        node.textContent = t(key);
+    }
+    function updateLanguage() {
+        const detected = browserLanguage();
+        const tag = preference === 'auto' ? detected : preference;
+        const next = languages.indexOf(tag);
+        if (next !== column) {
+            column = next;
+            document.documentElement.lang = tag;
+            document.title = t('title');
+            document.querySelector('meta[name="description"]').content = t('description');
+            for (const el of document.querySelectorAll('[data-msg]')) el.textContent = t(el.dataset.msg);
+            for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', t(el.dataset.label));
+            for (const el of document.querySelectorAll('[data-tip]')) el.title = t(el.dataset.tip);
+            $('input').placeholder = t('placeholder');
+            window.dispatchEvent(new Event('whale-language'));
+        }
+        picker.value = preference;
+        picker.options[0].text = t('auto') + ' · ' + languageNames[languages.indexOf(detected)];
+    }
+    picker.addEventListener('change', () => {
+        preference = picker.value;
+        try {
+            if (preference === 'auto') localStorage.removeItem(languageKey);
+            else localStorage.setItem(languageKey, preference);
+        } catch {}
+        updateLanguage();
+    });
+    window.addEventListener('languagechange', updateLanguage);
+    window.addEventListener('storage', e => {
+        if (e.key !== languageKey && e.key !== null) return;
+        preference = languages.includes(e.newValue) ? e.newValue : 'auto';
+        updateLanguage();
+    });
+    updateLanguage();
     const RUN_KEY='whale_praise_log_v2';
     const RUN={whales:0,seen:[],round:0};
     try{const v=JSON.parse(localStorage.getItem(RUN_KEY)||'null');if(v&&Number.isSafeInteger(v.whales)&&v.whales>=0){RUN.whales=Math.min(v.whales,999999);RUN.round=RUN.whales;RUN.seen=Array.isArray(v.seen)?v.seen.filter(x=>typeof x==='string').slice(-40):[];}}catch(_){}
@@ -108,12 +305,10 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
     try{const m=JSON.parse(localStorage.getItem('whale_mix_v2')||'null');if(m)for(const k of Object.keys(MIX))if(Number.isFinite(m[k]))MIX[k]=clamp(m[k]);}catch(_){}
     // No wall-clock deadline. Each accepted sentence funds exactly one move.
     const CONFIG = Object.freeze({ FINALE_SECONDS: 10.2, MAX_WORDS: 1, WORD_SECONDS: 32, COMBO_SECONDS: 12, MIN_SPAWN_GAP: .35, NEXT_WORD_AT: .70, MAX_SNOW: 360 });
-    const SHORT=["잘했어","참 잘했어","아주 잘했어","정말 잘했어","계속 잘하고 있어","역시 잘하네","역시 너야","역시 다르네","참 대단해","정말 대단하다","넌 정말 최고야","참 훌륭해","정말 멋진 사람이야","항상 열심히 하네","역시 믿음직해","참 성실하구나","정말 자랑스럽다","너는 뭘 해도 잘해","앞으로가 기대돼","늘 지금처럼만 해","아주 훌륭해","참 기특하다","정말 멋져","언제나 최고야","칭찬해","대단한 사람이야","참 잘하고 있네","계속 그렇게만 해","너를 응원해","오늘도 최고야"];
-    const LINES=["시간이 약이야","괜찮아 잘 될 거야","피할 수 없으면 즐겨","힘들면 힘내자","이 또한 다 지나가리라","긍정적으로 생각해","다 추억이 될 거야","네가 마음먹기에 달렸어","결국엔 다 잘될 거야","내일은 더 나아질 거야","웃으면 복이 와","지나고 보면 별일 아니야","언젠가는 웃으며 이야기할 거야","좋은 날이 올 거야","생각을 바꾸면 달라져","행복은 마음먹기 나름이야","좋은 쪽으로 생각해","걱정한다고 달라지는 건 없어","마음을 편하게 가져","감사하는 마음을 가져 봐","조금만 더 힘내","넌 할 수 있어","노력은 배신하지 않아","포기하지 않으면 돼","버틴 만큼 강해질 거야","지금 이 순간도 성장하는 과정이야","시간이 해결해 줄 거야","마음만 먹으면 다 돼","좋은 생각만 하자","그래도 웃자"];
-    // Whitespace and punctuation are ignored, never the meaning of the sentence.
-    const norm = s => String(s).normalize('NFC').replace(/[\s.,!?，。！？·~…]+/g, '');
-    const playLines = [...new Set([...SHORT, ...LINES])];
-    const snowLines=["참 잘했어","긍정적으로 생각해","시간이 약이야","역시 너야"];
+    const norm = text => String(text).normalize('NFC')
+        .replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+        .toLowerCase().replace(/[\s\p{P}~]+/gu, '');
+    const snowPhrases = [1,35,30,6];
     let W = 1, H = 1, DPR = 1, qualityCap = 1.7, compact = false, fullHeight = innerHeight, keyboardGuess = 0;
     let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, muted = false;
     try {
@@ -125,7 +320,7 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
     let S, clock = 0, lastFrame = 0, paused = false, settingsOpen = false, debugManual = false;
     let errors = [];
     window.addEventListener("unhandledrejection",e=>errors.push(String(e.reason)));
-    function fail(msg) { errors.push(msg); $('status').textContent = msg; $('status').classList.add('show'); }
+    function fail(key) { errors.push(t(key)); setMessage($('status'),key); $('status').classList.add('show'); }
     /* ── 작은 3D 렌더러 / column-major matrices ── */
     const V = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit: a => { let l = Math.hypot(...a) || 1; return a.map(x => x / l); }, lerp: (a, b, t) => a.map((x, i) => mix(x, b[i], t)) };
     const M = { id: () => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), mul: (a, b) => { let o = new Float32Array(16); for (let c = 0; c < 4; c++)
@@ -144,7 +339,7 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
     }
     catch (e) { }
     if (!gl) {
-        fail('3D 화면을 열지 못했어요.\n브라우저의 하드웨어 가속을 켜거나 다른 브라우저에서 열어 주세요.');
+        fail('no3d');
         return;
     }
     gl.enable(gl.DEPTH_TEST);
@@ -910,32 +1105,42 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     }
 
     /* ── 질감 아틀라스: 이름표와 눈처럼 쌓이는 한글 ── */
-    const GLYPHS = [...new Set([...playLines,...snowLines].join('').replace(/\s/g, ''))];
+    // Keep glyphs from earlier languages available for lettering already on the whale.
+    const allText = phrases.flat().join('');
+    const glyphs = [...new Set((allText + allText.toLowerCase()).replace(/\s/g, ''))];
     const atlas = document.createElement('canvas');
-    const ATLAS_SIZE=2048, ATLAS_CELL=80, ATLAS_COLS=24;
+    const ATLAS_SIZE = 2048, BAND_HEIGHT = 950;
     atlas.width = atlas.height = ATLAS_SIZE;
     const ax = atlas.getContext('2d');
     ax.textAlign = 'center';
     ax.textBaseline = 'middle';
     ax.lineJoin = 'round';
-    ax.font = '900 61px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    const glyphUV = new Map();
-    GLYPHS.forEach((c, i) => { let x = (i % ATLAS_COLS) * 80, y = Math.floor(i / ATLAS_COLS) * 80; ax.strokeStyle = 'rgba(44,78,87,.46)'; ax.lineWidth = 3; ax.strokeText(c, x + 40, y + 40); ax.fillStyle = '#fffdf2'; ax.fillText(c, x + 40, y + 40); glyphUV.set(c, [x / ATLAS_SIZE, y / ATLAS_SIZE, (x + 80) / ATLAS_SIZE, (y + 80) / ATLAS_SIZE]); });
-    const stageGlyphUV=new Map();
-    GLYPHS.forEach((c,i)=>{const x=i%ATLAS_COLS*80,y=880+Math.floor(i/ATLAS_COLS)*80;
-        ax.strokeStyle='#fff8db';ax.lineWidth=6;ax.strokeText(c,x+40,y+40);ax.fillStyle='#244f66';ax.fillText(c,x+40,y+40);
-        stageGlyphUV.set(c,[x/ATLAS_SIZE,y/ATLAS_SIZE,(x+80)/ATLAS_SIZE,(y+80)/ATLAS_SIZE]);
+    let cell = 80;
+    while (Math.floor(ATLAS_SIZE / cell) * Math.floor(BAND_HEIGHT / cell) < glyphs.length) cell--;
+    const cols = Math.floor(ATLAS_SIZE / cell);
+    function atlasUV(x,y,w,h) { return [x/ATLAS_SIZE,y/ATLAS_SIZE,(x+w)/ATLAS_SIZE,(y+h)/ATLAS_SIZE]; }
+    function drawGlyphs(top, fill, stroke, width) {
+        const map = new Map();
+        ax.fillStyle = fill; ax.strokeStyle = stroke; ax.lineWidth = width * cell / 80;
+        ax.font = '900 ' + Math.floor(cell * .76) + 'px system-ui,sans-serif';
+        glyphs.forEach((c,i) => {
+            const x = i % cols * cell, y = top + Math.floor(i / cols) * cell;
+            ax.strokeText(c,x+cell/2,y+cell/2);
+            ax.fillText(c,x+cell/2,y+cell/2);
+            map.set(c,atlasUV(x,y,cell,cell));
+        });
+        return map;
+    }
+    const glyphUV = drawGlyphs(0,'#fffdf2','rgba(44,78,87,.46)',3);
+    const stageGlyphUV = drawGlyphs(BAND_HEIGHT,'#244f66','#fff8db',6);
+    const labels = messages.tag.map((label,i) => {
+        const x = 10 + 405 * i, y = 1910;
+        ax.fillStyle = '#fffce8'; ax.fillRect(x,y,400,105);
+        ax.strokeStyle = '#bec4ba'; ax.lineWidth = 4; ax.strokeRect(x+2,y+2,396,101);
+        ax.fillStyle = '#334c52'; ax.font = '900 67px system-ui,sans-serif';
+        ax.fillText(label,x+200,y+55,380);
+        return atlasUV(x,y,400,105);
     });
-    // 라벨은 별도 파일 대신 같은 아틀라스 마지막 줄에 넣습니다.
-    ax.fillStyle = '#fffce8';
-    ax.fillRect(10, 1910, 400, 105);
-    ax.strokeStyle = '#bec4ba';
-    ax.lineWidth = 4;
-    ax.strokeRect(12, 1912, 396, 101);
-    ax.fillStyle = '#334c52';
-    ax.font = '900 67px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    ax.fillText('칭찬 고래', 210, 1965);
-    const labelUV = [10 / ATLAS_SIZE, 1910 / ATLAS_SIZE, 410 / ATLAS_SIZE, 2015 / ATLAS_SIZE];
     const atlasTexture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -950,7 +1155,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     function addSnow() {
         if (snow.length >= CONFIG.MAX_SNOW)
             return;
-        let source=S.praiseHistory.length?S.praiseHistory:snowLines; let text = source[snowPhrase % source.length].replace(/\s/g, ''), char = text[snowChar++];
+        let source=S.praiseHistory.length?S.praiseHistory:snowPhrases.map(i => phrases[i][column]); let text = source[snowPhrase % source.length].replace(/\s/g, ''), char = text[snowChar++ % text.length];
         if (snowChar >= text.length) {
             snowChar = 0;
             snowPhrase++;
@@ -984,10 +1189,10 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     function drawText() {
         let k = 0;
         if (labelDetached) {
-            k = quad(textArray, k, labelPos, [1, 0, 0], [0, .48, -.877], .76, .20, labelUV, 1);
+            k = quad(textArray, k, labelPos, [1, 0, 0], [0, .48, -.877], .76, .20, labels[column], 1);
         }
         else if (S.phase !== 'raid') {
-            k = quad(textArray, k, M.transform(labelNode.world, [0, 0, .002]), V.unit(M.transform(labelNode.world, [1, 0, 0], 0)), V.unit(M.transform(labelNode.world, [0, 1, 0], 0)), .65, .171, labelUV, 1);
+            k = quad(textArray, k, M.transform(labelNode.world, [0, 0, .002]), V.unit(M.transform(labelNode.world, [1, 0, 0], 0)), V.unit(M.transform(labelNode.world, [0, 1, 0], 0)), .65, .171, labels[column], 1);
         }
         k=stageLetters(k);
         for (let f of snow) {
@@ -1002,7 +1207,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
                 up = V.unit(V.lerp(up, uu, f.land));
                 p = target;
             }
-            k = quad(textArray, k, p, right, up, f.size, f.size, glyphUV.get(f.char) || glyphUV.get(GLYPHS[0]), f.alpha);
+            k = quad(textArray, k, p, right, up, f.size, f.size, glyphUV.get(f.char) || glyphUV.get(glyphs[0]), f.alpha);
         }
         if (!k)
             return;
@@ -1444,10 +1649,11 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         return false; let head = text.slice(0, -1); return target.startsWith(head) && !!target[head.length] && jamo(target[head.length]).startsWith(jamo(text.at(-1))); }
     let words = [], recent = [], wordID = 0, composing = false, lockedID = 0, previousInput = '', lastTypedAt = 0;
     function chooseLine() {
-        const pool=Math.random()<.60?SHORT:LINES;
+        const start = Math.random() < .60 ? 0 : 30;
+        const pool = Array.from({length:30}, (_,i) => start + i);
         let available=pool.filter(x=>!recent.includes(x));
         if(!available.length)available=pool.filter(x=>!recent.slice(-8).includes(x));
-        const result=available[Math.floor(Math.random()*available.length)]||pool[0];
+        const result=available[Math.floor(Math.random()*available.length)]??pool[0];
         recent.push(result);if(recent.length>52)recent.shift();return result;
     }
     function canOfferWord() {
@@ -1464,11 +1670,28 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     // One sentence at a time, with real progress from top to bottom. No index-based stacking.
     function spawnWord(initial=false) {
         if(words.length>=CONFIG.MAX_WORDS||!canOfferWord())return;
-        const lim=wordLimits(),text=chooseLine(),node=document.createElement('div');
-        node.className='word';node.textContent=text;el.words.appendChild(node);
-        if(norm(text).length>13)node.classList.add('long');
-        words.push({id:++wordID,text,norm:norm(text),node,age:0,dur:Math.max(CONFIG.WORD_SECONDS,24+norm(text).length*1.1),p:0,y:lim.top,opacity:0,grace:0});
+        const line = chooseLine(), node = document.createElement('div');
+        node.className = 'word';
+        el.words.appendChild(node);
+        const word = {id:++wordID,line,node,age:0,p:0,y:wordLimits().top,opacity:0,grace:0};
+        setWordLanguage(word);
+        words.push(word);
         S.lastSpawn=clock;S.spawnWait=CONFIG.MIN_SPAWN_GAP;paintWords(0);
+    }
+    function setWordLanguage(word) {
+        const tag = languages[column];
+        if (word.node.lang === tag) return;
+        word.node.lang = tag;
+        word.text = phrases[word.line][column];
+        word.norm = norm(word.text);
+        word.node.textContent = word.text;
+        word.node.classList.toggle('long',word.norm.length > 13);
+        word.dur = Math.max(CONFIG.WORD_SECONDS,24 + word.norm.length * 1.1);
+        word.age = word.p * word.dur;
+        el.input.lang = tag;
+    }
+    function translateUntypedWord() {
+        if (!el.input.value && !composing) words.forEach(setWordLanguage);
     }
     function paintWords(dt) {
         const lim=wordLimits();
@@ -1490,6 +1713,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     function matchInput(commit = true) {
         if (!['ready', 'play'].includes(S.phase))
             return;
+        translateUntypedWord();
         let value = norm(el.input.value);
         if (value !== previousInput) {
             lastTypedAt = clock;
@@ -1505,13 +1729,15 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         let awaiting = !!exact && composing;
         $('clear').classList.toggle('ready', awaiting);
         $('clear').textContent = awaiting ? '↵' : '×';
-        $('clear').setAttribute('aria-label', awaiting ? '칭찬 보내기' : '입력 지우기');
+        $('clear').dataset.label = awaiting ? 'send' : 'clear';
+        $('clear').setAttribute('aria-label', t($('clear').dataset.label));
+        $('clear').title = t(awaiting ? 'send' : 'erase');
         if (awaiting) {
-            $('lesson').textContent = '다 적었어요! 완료(↵)를 눌러 주세요.';
+            setMessage($('lesson'),'confirmInput');
             $('lesson').style.opacity = '1';
         }
         else {
-            $('lesson').textContent = '위의 칭찬 문장을 천천히 적어 주세요.';
+            setMessage($('lesson'),'lesson');
             if (S.score > 0)
                 $('lesson').style.opacity = '0';
         }
@@ -1520,7 +1746,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             if (w === target && value) {
                 let done = 0, cut = 0, typed = value.length - (composing ? 1 : 0);
                 while (cut < w.text.length && done < typed) {
-                    if (!/\s/.test(w.text[cut]))
+                    if (norm(w.text[cut]))
                         done++;
                     cut++;
                 }
@@ -1537,12 +1763,12 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             return;
         }
         // 기존의 숨겨진 반응. 한글 조합 중에는 절대로 판정하지 않습니다.
-        if (commit && !composing && !target && value.length >= 2 && /^(씨발|시발|병신|꺼져|죽어|좆|ㅅㅂ|ㅂㅅ|fuck|shit)/i.test(value))
+        if (commit && !composing && !target && value.length >= 2 && /^(씨발|시발|병신|꺼져|죽어|좆|ㅅㅂ|ㅂㅅ|fuck|shit|くそ|消えろ|滚开|滾開|混蛋)/i.test(value))
             startRaid();
     }
     function animateWordBurst(w) { let rect = w.node.getBoundingClientRect(), parent = el.app.getBoundingClientRect(); w.node.remove(); for (let i = 0; i < w.text.length; i++) {
         let ch = w.text[i];
-        if (ch === ' ')
+        if (/\s/.test(ch))
             continue;
         let n = document.createElement('span');
         n.textContent = ch;
@@ -1555,7 +1781,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         else
             n.remove();
     } }
-    function cheer(text) { el.cheer.textContent = text; el.cheer.classList.remove('pop'); void el.cheer.offsetWidth; el.cheer.classList.add('pop'); }
+    function cheer(key) { setMessage(el.cheer,key); el.cheer.classList.remove('pop'); void el.cheer.offsetWidth; el.cheer.classList.add('pop'); }
     function completeWord(w) {
         if (!words.includes(w) || !['ready', 'play'].includes(S.phase))
             return;
@@ -1583,8 +1809,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         S.flash = Math.max(S.flash,reduced?0:.075);
 
         Audio.praise(S.score);
-        let reactions = ['참 잘했어요!', '멋져요!', '정말 최고예요!', '반짝반짝!', '아주 잘했어요!'];
-        cheer(reactions[(S.score - 1) % reactions.length]);
+        cheer('r' + ((S.score - 1) % 5 + 1));
         if (S.score % 4 === 0) {
             Audio.fanfare();
             S.confetti = .4;
@@ -1671,7 +1896,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         if(!DUR[type])type='QUAD';
         if(type==='MOONSHOT'){S.moonShots++;S.lastMoon=S.elapsed;}
         S.current={type,variant,t:0,lag:0,events:new Set(),side:S.routineIndex%2?-1:1,
-            phrase:norm(phrase||S.lastCompleted||'참 잘했어').slice(0,7),
+            phrase:norm(phrase||S.lastCompleted||phrases[1][column]).slice(0,7),
             from:{...S.pose,pitch:wrapAngle(S.pose.pitch),roll:wrapAngle(S.pose.roll),yaw:wrapAngle(S.pose.yaw)}};
         S.routineIndex++; S.trail=0;
         trails.forEach(t=>t.length=0);
@@ -1752,7 +1977,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         event(m,key,condition,()=>S.contacts.push({power:.6,point:footPoint(p,side),kind:'foot',mini:true,note}));
     }
     function tileInfo(m){
-        const letters=Array.from(m?.phrase||'참잘했어').slice(0,7);
+        const letters=Array.from(m?.phrase||norm(phrases[1][column])).slice(0,7);
         return letters.map((char,i)=>({char,p:[((letters.length-1)/2-i)*1.16,.16,0],i}));
     }
     function columnPoint(t,u,variant=0){
@@ -2412,9 +2637,8 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         }
     }
     function updateResultUI() {
-        const title = $('resultCount'), sub = $('resultSub');
-        if (title) title.textContent = `칭찬한 고래 ${RUN.whales}마리`;
-        if (sub) sub.textContent = '칭찬을 칭찬해';
+        const title = $('resultCount');
+        if (title) title.textContent = t('result',RUN.whales);
         renderKillMarks();
     }
     function renderCorpseLayer(){ syncRemains(S.backgroundCount); }
@@ -2439,31 +2663,31 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         for(let x=Math.ceil(W/36)*36;x>0;x-=36){g.lineTo(x-18,H-8);g.lineTo(x-36,H-26);}
         g.closePath();g.fillStyle=paper;g.fill();g.strokeStyle=ink;g.lineWidth=5;g.stroke();
         const rule=y=>{g.save();g.strokeStyle=ink;g.lineWidth=3;g.setLineDash([13,11]);g.beginPath();g.moveTo(PADX,y);g.lineTo(W-PADX,y);g.stroke();g.restore();};
-        g.fillStyle=ink;g.font=font(44);g.fillText('고래 칭찬하기',PADX,108);rule(152);
+        g.fillStyle=ink;g.font=font(44);g.fillText(t('title'),PADX,108,W-PADX*2);rule(152);
         g.save();g.translate(888,268);g.rotate(-.14);g.fillStyle=lime;g.beginPath();
         for(let i=0;i<28;i++){const a=i/28*TAU,r=i%2?76:96,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i)g.lineTo(x,y);else g.moveTo(x,y);}
         g.closePath();g.fill();g.strokeStyle=ink;g.lineWidth=3;g.stroke();
-        g.fillStyle=ink;g.textAlign='center';g.font=font(31);g.fillText('칭찬을',0,-7);g.fillText('칭찬해',0,31);g.restore();g.textAlign='left';
-        g.fillStyle=ink;g.font=font(56);g.fillText('칭찬한 고래',PADX,250);
-        const text=RUN.whales.toLocaleString('en-US');let fs=146;g.font=font(fs);
+        g.fillStyle=ink;g.textAlign='center';g.font=font(31);g.fillText(t('stampA'),0,-7,133);g.fillText(t('stampB'),0,31,133);g.restore();g.textAlign='left';
+        g.fillStyle=ink;g.font=font(56);g.fillText(t('cardCount'),PADX,250,665);
+        const text=RUN.whales.toLocaleString(languages[column]);let fs=146;g.font=font(fs);
         while(g.measureText(text).width>520){fs-=4;g.font=font(fs);}
         g.fillText(text,PADX-6,392);
-        const w=g.measureText(text).width;g.font=font(44);g.fillText('마리',PADX+10+w,386);
+        const w=g.measureText(text).width;g.font=font(44);g.fillText(t('unit'),PADX+10+w,386,170);
         rule(TOP-36);
         for(let i=0;i<Math.min(RUN.whales,rows*PERROW);i++)
             drawWhaleIcon(g,PADX+78+(i%PERROW)*((W-PADX*2)/PERROW),TOP+58+Math.floor(i/PERROW)*ROWH,1.08,true);
         const extra=RUN.whales-rows*PERROW;
-        if(extra>0){g.fillStyle=ink;g.font=font(30);g.textAlign='right';g.fillText('+ '+extra.toLocaleString('en-US'),W-PADX,TOP+rows*ROWH+4);g.textAlign='left';}
+        if(extra>0){g.fillStyle=ink;g.font=font(30);g.textAlign='right';g.fillText('+ '+extra.toLocaleString(languages[column]),W-PADX,TOP+rows*ROWH+4);g.textAlign='left';}
         return c;
     }
-    function shareBlob(){return new Promise((resolve,reject)=>makeShareCanvas().toBlob(b=>b?resolve(b):reject(new Error('이미지를 만들지 못했어요.')),'image/png'));}
+    function shareBlob(){return new Promise((resolve,reject)=>makeShareCanvas().toBlob(b=>b?resolve(b):reject(new Error(t('imageError'))),'image/png'));}
     async function saveShareCard(){
-        try{const blob=await shareBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`고래칭찬-${RUN.whales}마리.png`;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-        catch(e){alert('이미지 저장에 실패했어요. '+e.message);}
+        try{const blob=await shareBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=t('filename',RUN.whales);a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+        catch(e){alert(t('saveError')+' '+e.message);}
     }
     async function shareCard(){
-        try{const blob=await shareBlob(),file=new File([blob],`고래칭찬-${RUN.whales}마리.png`,{type:'image/png'});
-            if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share)await navigator.share({files:[file],title:'고래 칭찬하기',text:`고래 ${RUN.whales}마리를 칭찬했어요.`});else await saveShareCard();
+        try{const blob=await shareBlob(),file=new File([blob],t('filename',RUN.whales),{type:'image/png'});
+            if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share)await navigator.share({files:[file],title:t('title'),text:t('shareText',RUN.whales)});else await saveShareCard();
         }catch(e){if(e.name!=='AbortError')await saveShareCard();}
     }
     function roundRect(ctx, x, y, w, h, r) {
@@ -2479,7 +2703,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     /* ── 진행 시간, 연출 상태 ── */
     function resetState() {
         Audio.reset();
-        S = { deck:buildDeck(),deckCursor:0,completedMoves:0,finalRequested:false,activeSeconds:0,restAt:0,restFrom:null,showIndex:-1,showHistory:[],lastCompleted:'참 잘했어',praiseHistory:[],seaOrigin:[0,0,-1.2], moonShots:0,lastMoon:-100,eyeRed:0,bleedLeft:0,bleedLevel:0,bleedCooldown:0,bleedTick:0,bleedEvents:0,lastMouth:null,damagePose:null,contacts:[], routineIndex:0, encoreUntil:0, impactCount:0, lastImpact:null, kick:0, phase: 'intro', elapsed: 0, score: 0, combo: 0, bonus: 0, progress: 0, display: 0, exhaust: 0, fever: 0, lastPraise: -100, lastSpawn: -100, spawnWait: 0, current: null, pending: null, react: 0, squash: 0, shake: 0, flash: 0, hitstop: 0, inputFlash: 0, trail: 0, confetti: 0, finalT: 0, finalLaunch: false, finalFall: false, deadT: 0, deadBreaths: 0, blinkTimer: 3, blinkT: 10, breathTimer: 4.5, spoutTimer: 3.5, pose: neutralPose(), frame: 0, firstPraiseClock: 0, endedAt: null, roundRecorded: false, backgroundCount:RUN.whales, injury:0, bloodLevel:0, dripTick:0, showGlow:0, showBeat:-1, finaleEvents:new Set() };
+        S = { deck:buildDeck(),deckCursor:0,completedMoves:0,finalRequested:false,activeSeconds:0,restAt:0,restFrom:null,showIndex:-1,showHistory:[],lastCompleted:phrases[1][column],praiseHistory:[],seaOrigin:[0,0,-1.2], moonShots:0,lastMoon:-100,eyeRed:0,bleedLeft:0,bleedLevel:0,bleedCooldown:0,bleedTick:0,bleedEvents:0,lastMouth:null,damagePose:null,contacts:[], routineIndex:0, encoreUntil:0, impactCount:0, lastImpact:null, kick:0, phase: 'intro', elapsed: 0, score: 0, combo: 0, bonus: 0, progress: 0, display: 0, exhaust: 0, fever: 0, lastPraise: -100, lastSpawn: -100, spawnWait: 0, current: null, pending: null, react: 0, squash: 0, shake: 0, flash: 0, hitstop: 0, inputFlash: 0, trail: 0, confetti: 0, finalT: 0, finalLaunch: false, finalFall: false, deadT: 0, deadBreaths: 0, blinkTimer: 3, blinkT: 10, breathTimer: 4.5, spoutTimer: 3.5, pose: neutralPose(), frame: 0, firstPraiseClock: 0, endedAt: null, roundRecorded: false, backgroundCount:RUN.whales, injury:0, bloodLevel:0, dripTick:0, showGlow:0, showBeat:-1, finaleEvents:new Set() };
         words.forEach(w => w.node.remove());
         words = [];
         document.querySelectorAll('.praiseLetter').forEach(n=>n.remove());
@@ -2523,6 +2747,10 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         el.input.tabIndex = -1;
         $('clear').classList.remove('ready');
         $('clear').textContent = '×';
+        $('clear').dataset.label = 'clear';
+        $('clear').setAttribute('aria-label',t('clear'));
+        $('clear').title = t('erase');
+        setMessage($('lesson'),'lesson');
         fullHeight = Math.max(innerHeight, fullHeight);
         resize();
         poseScene(0, true);
@@ -2876,7 +3104,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         el.end.classList.remove('inspect');if(S.phase!=='dead')el.end.classList.remove('show');paused=recordPaused;lastFrame=performance.now();if(['ready','play'].includes(S.phase))el.input.focus({preventScroll:true});
     });
     $('clearRecord').addEventListener('click',()=>{
-        if(!confirm('누적된 칭찬 기록과 멀리 떠 있는 고래들을 지울까요?'))return;
+        if(!confirm(t('confirmReset')))return;
         RUN.whales=0;RUN.round=0;RUN.seen=[];saveRun();resetState();
     });
 
@@ -2886,12 +3114,12 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     $('gear').addEventListener('click', () => { settingsOpen = !settingsOpen; $('settings').hidden = !settingsOpen; $('gear').setAttribute('aria-expanded', String(settingsOpen)); });
     document.addEventListener('pointerdown', e => { if (settingsOpen && !e.target.closest('#settings,#gear'))
         closeSettings(); });
-    function updateSoundButton() { $('sound').setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기'); $('soundWaves').setAttribute('d', muted ? 'm16 9 6 6m0-6-6 6' : 'M15 8q4 4 0 8m3-11q7 7 0 14'); }
+    function updateSoundButton() { $('sound').setAttribute('aria-label', t(muted ? 'unmute' : 'mute')); $('soundWaves').setAttribute('d', muted ? 'm16 9 6 6m0-6-6 6' : 'M15 8q4 4 0 8m3-11q7 7 0 14'); }
     $('sound').addEventListener('click', () => { muted = !muted; Audio.mute(); updateSoundButton(); try {
         localStorage.setItem('whale_sound', muted ? 'off' : 'on');
     }
     catch (_) { } });
-    $('motion').addEventListener('click', () => { reduced = !reduced; $('motion').textContent = reduced ? '화면 효과 되돌리기' : '화면 효과 줄이기'; try {
+    $('motion').addEventListener('click', () => { reduced = !reduced; setMessage($('motion'),reduced ? 'restore' : 'reduce'); try {
         localStorage.setItem('whale_motion', reduced ? 'low' : 'full');
     }
     catch (_) { } resize(); closeSettings(); });
@@ -2911,7 +3139,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     } });
     $('resume').addEventListener('click', () => { paused = false; lastFrame = performance.now(); $('resume').classList.remove('show'); unlock(); if (['ready', 'play'].includes(S.phase))
         el.input.focus({ preventScroll: true }); });
-    el.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); paused = true; fail('3D 화면 연결이 잠시 끊겼어요.\n페이지를 새로 열어 주세요.'); });
+    el.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); paused = true; fail('lost3d'); });
     window.addEventListener('error', e => { errors.push(String(e.message)); });
     let frameSamples = 0, frameTotal = 0;
     function frame(now) { let dt = lastFrame ? Math.min(.24, (now - lastFrame) / 1000) : .016; lastFrame = now; if (!debugManual && !paused) {
@@ -2929,8 +3157,14 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             }
         }
     } requestAnimationFrame(frame); }
+    window.addEventListener('whale-language', () => {
+        translateUntypedWord();
+        updateSoundButton();
+        $('resultCount').textContent = t('result',RUN.whales);
+        if ($('clear').classList.contains('ready')) $('clear').title = t('send');
+    });
     updateSoundButton();
-    $('motion').textContent = reduced ? '화면 효과 되돌리기' : '화면 효과 줄이기';
+    setMessage($('motion'),reduced ? 'restore' : 'reduce');
     resetState();
     render();
     requestAnimationFrame(frame);
@@ -2945,10 +3179,10 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             card:()=>makeShareCanvas().toDataURL("image/png"),
             setCount(n){RUN.whales=Math.max(0,Math.floor(n));saveRun();S.backgroundCount=RUN.whales;syncRemains(RUN.whales);updateResultUI();render();},
             finale(t){S.phase='play';S.progress=.875;S.injury=.875;S.bloodLevel=.95;S.eyeRed=.98;startFinale();this.advance(t);},
-            render, begin, reset: resetState, types:Object.keys(DUR), durations:DUR,show:DANCE_CATALOG,lines:playLines,
+            render, begin, reset: resetState, types:Object.keys(DUR), durations:DUR,show:DANCE_CATALOG,get lines(){return phrases.map(row => row[column]);},
             praise(){if(!words.length)spawnWord();if(words.length)completeWord(words[0]);},
             supportedTip(){return contactPoint(S.pose,S.pose.support<0?'left':'right');},
-            vertices(){return PROFILE.flatMap(row=>[0,PI/2,PI,PI*1.5].map(a=>M.transform(body.world,wavePoint(surface(row[0],a),S.pose)))).concat(fins.map(f=>M.transform(f.pivot.world,[f.side*1.78,-.15,.88])),tailFeet.flatMap(f=>[[f.side*1.75,.04,.6],[f.side*.35,-.04,.4]].map(q=>M.transform(f.pivot.world,lobePoint(q,footState(S.pose,f.side).lobe)))));}, move(type,variant=0) { S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.pending=null;startMove(type,variant); }, pose(type, u, draw=true,variant=0) { debugManual = true; S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.current = { type, variant,phrase:norm(S.praiseHistory.slice().reverse().find(t=>norm(t).length<=7)||S.lastCompleted||'참 잘했어').slice(0,7),t: DUR[type] * u, events: new Set(['hit', 'launch', 'land', 'land1', 'land2', 'water', 'voice']), side: 1 }; S.contacts.length=0; S.pose = evaluateMove(S.current, 0); S.contacts.length=0; poseScene(0); ROOT.update(); updateCamera(0, true); if(draw)render(); },
+            vertices(){return PROFILE.flatMap(row=>[0,PI/2,PI,PI*1.5].map(a=>M.transform(body.world,wavePoint(surface(row[0],a),S.pose)))).concat(fins.map(f=>M.transform(f.pivot.world,[f.side*1.78,-.15,.88])),tailFeet.flatMap(f=>[[f.side*1.75,.04,.6],[f.side*.35,-.04,.4]].map(q=>M.transform(f.pivot.world,lobePoint(q,footState(S.pose,f.side).lobe)))));}, move(type,variant=0) { S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.pending=null;startMove(type,variant); }, pose(type, u, draw=true,variant=0) { debugManual = true; S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.current = { type, variant,phrase:norm(S.praiseHistory.slice().reverse().find(t=>norm(t).length<=7)||S.lastCompleted||phrases[1][column]).slice(0,7),t: DUR[type] * u, events: new Set(['hit', 'launch', 'land', 'land1', 'land2', 'water', 'voice']), side: 1 }; S.contacts.length=0; S.pose = evaluateMove(S.current, 0); S.contacts.length=0; poseScene(0); ROOT.update(); updateCamera(0, true); if(draw)render(); },
             die() { S.finalT = CONFIG.FINALE_SECONDS; die(); poseScene(0); ROOT.update(); updateCamera(0, true); render(); }, setCamera(p, t) { cam.p = p; cam.target = t; cam.view = M.look(p, t); cam.right = [cam.view[0], cam.view[4], cam.view[8]]; cam.up = [cam.view[1], cam.view[5], cam.view[9]]; cam.vp = M.mul(M.persp(43 * PI / 180, W / H, .12, 220, 0), cam.view); render(); },
             foot(side){return footPoint(S.pose,side);},setAct(i,u=0){this.begin();this.move(DANCE_CATALOG[i].type);this.advance(DUR[DANCE_CATALOG[i].type]*u);return this.snapshot();},
             health(v){S.progress=1-clamp(v);S.display=S.progress;S.exhaust=smooth((S.progress-.32)/.67);poseScene(0);ROOT.update();el.energy.style.width=(v*100)+'%';render();},
