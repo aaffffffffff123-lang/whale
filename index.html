@@ -85,6 +85,14 @@ h1 strong{display:block;width:max-content;margin:3px auto 0;color:#ffd268;font-s
 .language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 8px 8px;border-bottom:1px solid #28536820;color:var(--ink);font-size:13px;font-weight:750}
 .language-row select{max-width:58vw;min-height:36px;padding:3px;border:1px solid #b5d6d7;border-radius:8px;background:#f2f9f7;color:var(--ink);font:inherit}
 #endActions.show{max-height:calc(100% - var(--safeT) - var(--safeB) - 78px);overflow-y:auto}
+@supports not (inset: 0) {
+  #sky, #scene, #vignette, #intro, #words, #energyFill:after, #flash, #lens, #status, #resume {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
+  @media (min-width: 900px) {
+    #app:before { top: 0; right: 0; bottom: 0; left: 0; }
+  }
+}
 </style>
 </head>
 <body>
