@@ -822,7 +822,7 @@ void main(){gl_Position=uVP*vec4(aPos,1.);vC=aColor;vA=aAlpha;}`,
             let fa=clamp(1-a.age/.30)*.38,fb=clamp(1-b.age/.30)*.38;
             vertex(pa,ivory,fa);vertex(qa,ivory,fa);vertex(pb,ivory,fb);vertex(pb,ivory,fb);vertex(qa,ivory,fa);vertex(qb,ivory,fb);
         }
-        if(!n)return;
+        if(!n)return;noteReach(crestArray,n,7);
         gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,crestBuffer);gl.bufferData(gl.ARRAY_BUFFER,crestArray.subarray(0,n),gl.DYNAMIC_DRAW);
         attrib(crestProgram,'aPos',crestBuffer,3,28,0);attrib(crestProgram,'aColor',crestBuffer,3,28,12);attrib(crestProgram,'aAlpha',crestBuffer,1,28,24);
         gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,n/7);gl.depthMask(true);
@@ -1115,7 +1115,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             for(let k=0;k<24;k++){let a=k/24*TAU,c=(k+1)/24*TAU,rad=t=>radius*(.88+.12*Math.sin(t*5+b.seed));
                 v(b.p,[.43,.037,.066],opacity);v([b.p[0]+Math.cos(a)*rad(a),.115,b.p[2]+Math.sin(a)*rad(a)],[.51,.08,.11],0);v([b.p[0]+Math.cos(c)*rad(c),.115,b.p[2]+Math.sin(c)*rad(c)],[.51,.08,.11],0);}
         }
-        if(n){gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,bloodRibbonBuffer);gl.bufferData(gl.ARRAY_BUFFER,bloodRibbonArray.subarray(0,n),gl.DYNAMIC_DRAW);
+        if(n){noteReach(bloodRibbonArray,n,7);gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,bloodRibbonBuffer);gl.bufferData(gl.ARRAY_BUFFER,bloodRibbonArray.subarray(0,n),gl.DYNAMIC_DRAW);
             attrib(crestProgram,'aPos',bloodRibbonBuffer,3,28,0);attrib(crestProgram,'aColor',bloodRibbonBuffer,3,28,12);attrib(crestProgram,'aAlpha',bloodRibbonBuffer,1,28,24);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,n/7);gl.depthMask(true);}
         n=0;
         for(let d of bloodDrops){if(!d.live)continue;bloodArray.set([...d.p,...d.color,d.size,1-smooth((d.age/d.life-.55)/.45),0,0],n*10);n++;}
@@ -1230,6 +1230,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
         }
         if (!k)
             return;
+        noteReach(textArray, k, 6);
         gl.useProgram(textProgram.p);
         um(textProgram, 'uVP', cam.vp);
         gl.activeTexture(gl.TEXTURE0);
@@ -1279,7 +1280,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
                 face([x-w,sy,.1+z],[x+w,sy,.1+z],[x+w,.055,.1+z],[x-w,.055,.1+z],[.74,.55,.21],fade*.6);
             }
         }
-        if(n){gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,stageBuffer);gl.bufferData(gl.ARRAY_BUFFER,stageArray.subarray(0,n),gl.DYNAMIC_DRAW);
+        if(n){noteReach(stageArray,n,7);gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,stageBuffer);gl.bufferData(gl.ARRAY_BUFFER,stageArray.subarray(0,n),gl.DYNAMIC_DRAW);
             attrib(crestProgram,'aPos',stageBuffer,3,28,0);attrib(crestProgram,'aColor',stageBuffer,3,28,12);attrib(crestProgram,'aAlpha',stageBuffer,1,28,24);
             gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,n/7);gl.depthMask(true);}
     }
@@ -1509,7 +1510,7 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             const cx=-5+i*1.7+Math.sin(clock*.12+i)*.6,cz=2.4+Math.cos(i*2)*1.7,cy=.16+Math.sin(clock*.31+i)*.035;
             for(let j=0;j<18;j++){const a=j/18*TAU,b=(j+1)/18*TAU;v([cx,cy,cz],[.70,.87,.97],g*.07);v([cx+Math.cos(a)*2.1,cy,cz+Math.sin(a)*.75],[.65,.86,.96],0);v([cx+Math.cos(b)*2.1,cy,cz+Math.sin(b)*.75],[.65,.86,.96],0);}
         }
-        if(!n)return;gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,showBuffer);gl.bufferData(gl.ARRAY_BUFFER,showArray.subarray(0,n),gl.DYNAMIC_DRAW);
+        if(!n)return;noteReach(showArray,n,7);gl.useProgram(crestProgram.p);um(crestProgram,'uVP',cam.vp);gl.bindBuffer(gl.ARRAY_BUFFER,showBuffer);gl.bufferData(gl.ARRAY_BUFFER,showArray.subarray(0,n),gl.DYNAMIC_DRAW);
         attrib(crestProgram,'aPos',showBuffer,3,28,0);attrib(crestProgram,'aColor',showBuffer,3,28,12);attrib(crestProgram,'aAlpha',showBuffer,1,28,24);
         gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.drawArrays(gl.TRIANGLES,0,n/7);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(true);
     }
@@ -3038,9 +3039,69 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             cam.target[0]+=sx*.24;cam.target[1]+=sy*.22;
         }
         cam.view=M.look(cam.p,cam.target);cam.right=[cam.view[0],cam.view[4],cam.view[8]];cam.up=[cam.view[1],cam.view[5],cam.view[9]];
-        cam.vp=M.mul(M.persp(43*PI/180,asp,.12,220,center*2-1),cam.view);
+        cam.asp=asp;cam.shift=center*2-1;
+        cam.vp=M.mul(M.persp(43*PI/180,asp,cam.near||.12,220,cam.shift),cam.view);
+    }
+    /* Near plane fitted to what is on screen. A phone with a 16-bit depth buffer tells depths apart only in steps of
+       about z*z/(near*65536), so the fixed .12 near let the eyes, mouth line, grooves and fin edges flicker against the
+       body. The water, bodies, stones and spray are measured on this frame; the strips drawn later (foam, light beams,
+       letters, blood ribbons) were measured on the last one, less the camera's travel since. */
+    const NEAR_MIN=.12;
+    let reachPrev=Infinity,reachNext=Infinity,reachEye=null,reachPrevEye=null,nearFitOn=true;
+    function noteReach(arr,n,stride){ // a strip about to be drawn: n floats, stride floats a vertex, xyz first
+        const v=cam.view;let m=reachNext;
+        for(let i=0;i<n;i+=stride){const d=-(v[2]*arr[i]+v[6]*arr[i+1]+v[10]*arr[i+2]+v[14]);if(d<m)m=d;}
+        reachNext=m;reachEye=cam.p.slice();
+    }
+    function sphereReach(c,r){ // nearest depth of a sphere that can be on screen; Infinity when it cannot
+        const v=cam.view,x=v[0]*c[0]+v[4]*c[1]+v[8]*c[2]+v[12],y=v[1]*c[0]+v[5]*c[1]+v[9]*c[2]+v[13],d=-(v[2]*c[0]+v[6]*c[1]+v[10]*c[2]+v[14]);
+        if(d+r<=0)return Infinity;
+        const f=1/Math.tan(43*PI/360),sx=cam.asp/f*1.15,hi=(cam.shift+1)/f*1.15,lo=(cam.shift-1)/f*1.15;
+        if((x-sx*d)/Math.sqrt(1+sx*sx)>r||(-x-sx*d)/Math.sqrt(1+sx*sx)>r)return Infinity;
+        if((y-hi*d)/Math.sqrt(1+hi*hi)>r||(lo*d-y)/Math.sqrt(1+lo*lo)>r)return Infinity;
+        return d-r;
+    }
+    function boundOf(g){ // a sphere around a geometry's own vertices, made once
+        if(g.bs)return g.bs;
+        const p=g.cpu.pos,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+        for(let i=0;i<p.length;i+=3)for(let k=0;k<3;k++){if(p[i+k]<lo[k])lo[k]=p[i+k];if(p[i+k]>hi[k])hi[k]=p[i+k];}
+        const c=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];let r=0;
+        for(let i=0;i<p.length;i+=3){const a=p[i]-c[0],b=p[i+1]-c[1],e=p[i+2]-c[2],q=a*a+b*b+e*e;if(q>r)r=q;}
+        return g.bs={c,r:Math.sqrt(r)};
+    }
+    function nodeReach(node,best,flat){
+        if(!node.visible)return best;
+        if(node.geo&&node.mat){
+            const b=boundOf(node.geo),w=node.world,m=node.mat;
+            const s=Math.sqrt(Math.max(w[0]*w[0]+w[1]*w[1]+w[2]*w[2],w[4]*w[4]+w[5]*w[5]+w[6]*w[6],w[8]*w[8]+w[9]*w[9]+w[10]*w[10]));
+            // the vertex shader moves vertices: fin lobes, the body wave, the tail's bend
+            const moved=(m.lobe?Math.hypot(m.lobe[0],m.lobe[1],m.lobe[2]):0)+(m.deform||m.skin?1.5*(S.pose.wave||0)+.4:0);
+            let c=M.transform(w,b.c),r=(b.r+moved)*s+.02;
+            if(flat){c=[c[0],.17,c[2]-c[1]*.94];r*=1.4;} // the water reflection squashes the body onto the sea
+            const d=sphereReach(c,r);if(d<best)best=d;
+        }
+        for(const c of node.children)best=nodeReach(c,best,flat);
+        return best;
+    }
+    function fitNear(){
+        reachPrev=reachNext;reachPrevEye=reachEye;reachNext=Infinity;
+        const v=cam.view,f=1/Math.tan(43*PI/360);
+        // The sea: its highest wave sits under the frustum's lower edge, and nothing below that height is any nearer.
+        const calm=S.phase==='dead'?.35:1+S.fever*.70;let top=.29*calm+.03;
+        for(const r of rings){const age=waterTime-r.t;if(age>=0)top+=.16*Math.exp(-age*1.25)*r.power;}
+        const h=cam.p[1]-top,fall=v[5]*(cam.shift-1)/f-v[6]; // height lost per unit of depth along the lower edge
+        let best=h<=0?0:fall<0?h/-fall:Infinity;
+        best=nodeReach(ROOT,best,false);
+        for(const r of remainsPool)best=nodeReach(r.node,best,false);
+        if(mirror.root.visible)best=nodeReach(mirror.root,best,true);
+        for(const d of drops)if(d.live){const q=sphereReach(d.p,d.size);if(q<best)best=q;}
+        for(const d of bloodDrops)if(d.live){const q=sphereReach(d.p,d.size||.1);if(q<best)best=q;}
+        if(reachPrev<Infinity){const e=reachPrevEye||cam.p;best=Math.min(best,reachPrev-Math.hypot(cam.p[0]-e[0],cam.p[1]-e[1],cam.p[2]-e[2])-.8);}
+        cam.near=nearFitOn?Math.min(40,Math.max(NEAR_MIN,best*.8)):NEAR_MIN;
+        cam.vp=M.mul(M.persp(43*PI/180,cam.asp||W/H,cam.near,220,cam.shift||0),cam.view);
     }
     function render(){
+        fitNear();
         gl.viewport(0,0,el.canvas.width,el.canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
         drawMoonSky();drawWater();drawRemains();gl.useProgram(mainProgram.p);
         um(mainProgram,'uVP',cam.vp);uv(mainProgram,'uEye',cam.p);uf(mainProgram,'uTime',clock);
@@ -3202,12 +3263,12 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
             praise(){if(!words.length)spawnWord();if(words.length)completeWord(words[0]);},
             supportedTip(){return contactPoint(S.pose,S.pose.support<0?'left':'right');},
             vertices(){return PROFILE.flatMap(row=>[0,PI/2,PI,PI*1.5].map(a=>M.transform(body.world,wavePoint(surface(row[0],a),S.pose)))).concat(fins.map(f=>M.transform(f.pivot.world,[f.side*1.78,-.15,.88])),tailFeet.flatMap(f=>[[f.side*1.75,.04,.6],[f.side*.35,-.04,.4]].map(q=>M.transform(f.pivot.world,lobePoint(q,footState(S.pose,f.side).lobe)))));}, move(type,variant=0) { S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.pending=null;startMove(type,variant); }, pose(type, u, draw=true,variant=0) { debugManual = true; S.phase='play';el.app.classList.add('play');el.intro.classList.add('gone');S.current = { type, variant,phrase:norm(S.praiseHistory.slice().reverse().find(t=>norm(t).length<=7)||S.lastCompleted||phrases[1][column]).slice(0,7),t: DUR[type] * u, events: new Set(['hit', 'launch', 'land', 'land1', 'land2', 'water', 'voice']), side: 1 }; S.contacts.length=0; S.pose = evaluateMove(S.current, 0); S.contacts.length=0; poseScene(0); ROOT.update(); updateCamera(0, true); if(draw)render(); },
-            die() { S.finalT = CONFIG.FINALE_SECONDS; die(); poseScene(0); ROOT.update(); updateCamera(0, true); render(); }, setCamera(p, t) { cam.p = p; cam.target = t; cam.view = M.look(p, t); cam.right = [cam.view[0], cam.view[4], cam.view[8]]; cam.up = [cam.view[1], cam.view[5], cam.view[9]]; cam.vp = M.mul(M.persp(43 * PI / 180, W / H, .12, 220, 0), cam.view); render(); },
+            die() { S.finalT = CONFIG.FINALE_SECONDS; die(); poseScene(0); ROOT.update(); updateCamera(0, true); render(); }, setCamera(p, t) { cam.p = p; cam.target = t; cam.view = M.look(p, t); cam.right = [cam.view[0], cam.view[4], cam.view[8]]; cam.up = [cam.view[1], cam.view[5], cam.view[9]]; cam.asp = W / H; cam.shift = 0; cam.vp = M.mul(M.persp(43 * PI / 180, W / H, .12, 220, 0), cam.view); render(); },
             foot(side){return footPoint(S.pose,side);},setAct(i,u=0){this.begin();this.move(DANCE_CATALOG[i].type);this.advance(DUR[DANCE_CATALOG[i].type]*u);return this.snapshot();},
             health(v){S.progress=1-clamp(v);S.display=S.progress;S.exhaust=smooth((S.progress-.32)/.67);poseScene(0);ROOT.update();el.energy.style.width=(v*100)+'%';render();},
             bleed(p=1){beginBleed(p);updateBlood(1/60);render();},
             moonScreen:()=>moonProjection(),
-            pause(v) { paused = v; }, limits: CONFIG, project(p) { let q = M.transform(cam.vp, p), m = cam.vp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(q[0] / w * .5 + .5) * W, (.5 - q[1] / w * .5) * H]; }, glError: () => gl.getError()
+            pause(v) { paused = v; }, nearFit(v) { nearFitOn = v; render(); }, near: () => cam.near, limits: CONFIG, project(p) { let q = M.transform(cam.vp, p), m = cam.vp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(q[0] / w * .5 + .5) * W, (.5 - q[1] / w * .5) * H]; }, glError: () => gl.getError()
         };
 })();
 </script>
