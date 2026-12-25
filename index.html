@@ -3223,7 +3223,19 @@ void main(){vec2 q=(gl_PointCoord*2.-1.)*vec2(1.04,.89);float r=length(q);float 
     } });
     $('resume').addEventListener('click', () => { paused = false; lastFrame = performance.now(); $('resume').classList.remove('show'); unlock(); if (['ready', 'play'].includes(S.phase))
         el.input.focus({ preventScroll: true }); });
-    el.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); paused = true; fail('lost3d'); });
+    // 바다와 고래는 처음에 한 번만 만들어 GPU에 올린다. 폰이 GPU를 다시 켜면 페이지를 알아서 다시 연다 (2분에 세 번까지, 그보다 잦으면 안내 글).
+    function reopen() {
+        try {
+            const [n, at] = (sessionStorage.getItem('whale_reopen') || '0 0').split(' ').map(Number), count = Date.now() - at < 120000 ? n : 0;
+            if (count > 2) return false;
+            sessionStorage.setItem('whale_reopen', (count + 1) + ' ' + Date.now());
+        }
+        catch (_) { return false; }
+        if (document.hidden) document.addEventListener('visibilitychange', () => { if (!document.hidden) location.reload(); });
+        else setTimeout(() => location.reload(), 300);
+        return true;
+    }
+    el.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); paused = true; if (!reopen()) fail('lost3d'); });
     window.addEventListener('error', e => { errors.push(String(e.message)); });
     let frameSamples = 0, frameTotal = 0;
     function frame(now) { let dt = lastFrame ? Math.min(.24, (now - lastFrame) / 1000) : .016; lastFrame = now; if (!debugManual && !paused) {
